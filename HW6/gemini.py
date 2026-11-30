@@ -58,14 +58,14 @@ def add_to_vibes(vibe):
     seen_words = {word.casefold() for word in saved_words}
     found_duplicate = False
 
-    for word in vibe["words"]:
+    for word in vibe["words"]: # gets the vibe words from the vibe section of resp.text
         word = word.strip()
         normalized_word = word.casefold()
-        if normalized_word in seen_words:
-            found_duplicate = True #checks if the word is already present
+        if normalized_word in seen_words: #check if the word is already present
+            found_duplicate = True 
         else:
             saved_words.append(word) #change the list of saved words by adding the new word
-            seen_words.add(normalized_word)
+            seen_words.add(normalized_word) #adds the new word to the set of seen words
 
     save_vibes(saved_words) # save the updated vibes back to the file
     return not found_duplicate
