@@ -1,7 +1,6 @@
 from flask import Flask, render_template, request   # request (Flask), not requests!
-from vibes import add_to_vibes
 from lastfm import get_recent_tracks
-from gemini import get_vibes
+from gemini import get_vibes, add_to_vibes
 import json
 
 
