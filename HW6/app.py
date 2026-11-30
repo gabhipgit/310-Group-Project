@@ -9,7 +9,7 @@ def home():
     return render_template("home.html")
 
 
-@app.route("/data")
+@app.route("/data", methods=["GET", "POST"])
 def data():
     user = None
 
@@ -19,22 +19,24 @@ def data():
     # 2. Empty input? → home page + message (check BEFORE calling the API)
     if user == "":
         return render_template("home.html", message="Enter a username.")
+    # 3. Checks if the user exists and API works
     else:
         status_code, response = get_recent_tracks(user)
-        if status_code != 200 or not isinstance(response, dict) or "error" in response:
+        if not isinstance(response, dict) or "error" in response:
             return render_template("home.html", message="User not found")
+        if status_code != 200:
+            return render_template("home.html", message="API Error- Tracks Not Found")
         else:
-    # 3. Call the API (fake data for now)
-            tracks = get_recent_tracks(user)
+    # 4. retrieves their recent tracks
+            tracks = response.get("recenttracks", {}).get("track", [])
    
-
-    # 4. API error? (get_recent_tracks returned None) → home page + message
-            #return render_template("home.html", message="API Error- Tracks Not Found")
-
     # 5. No results, or nothing useful to show? → home page + message
+            if isinstance(tracks, dict):
+                tracks = [tracks]
+
             if len(tracks) == 0:
                 return render_template("data.html", message="Not enough data: Listen to more music first")
-    # 6. Otherwise → results page
+    # 6. Otherwise → results page where users see their recent tracks
             return render_template("data.html", tracks=tracks, user=user)
 
 
