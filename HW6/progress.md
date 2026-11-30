@@ -27,8 +27,8 @@ In the video it takes a while for the results to load, please watch until the en
 ![Error: username not recognized](error.png)
 ![Tracks list](tracks.png)
 ![Vibe list](vibes.png)
-- Saved data: TODO (vibes.json, saved after Gemini returns the vibe words and loaded again after a restart)
-- Run it: `requirements.txt` and `.env.example` are in the repo (TODO: check both are pushed).
+- Saved data: the vibe words are saved to `vibes.json` after Gemini returns them, and loaded again from the file.
+-  Run it: `requirements.txt` and `.env.example` are in the repo. Copy `.env.example` to `.env`, add your own Last.fm and Gemini keys, run `pip install -r requirements.txt`, then `flask --app app run --debug` from the HW6 folder.
 
 ## What's left for P3 (must-have first)
 
