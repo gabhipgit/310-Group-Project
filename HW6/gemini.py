@@ -1,8 +1,13 @@
+# lesson.py: list of vibes, saved in lesson.json.
+# The pattern for saved data: load -> change -> save.
+import json
+from pathlib import Path
+
+FILE = Path(__file__).with_name("vibes.json")
 import os
 from dotenv import load_dotenv
 from google import genai
-#from lastfm import get_recent_tracks
-#from app import user
+
 
 
 load_dotenv()
@@ -31,3 +36,36 @@ def get_vibes(tracks):
     )
     return resp.text
 
+
+def load_vibes():
+    """Return the saved vibes, or an empty list if nothing is saved yet."""
+    try:
+        with open(FILE, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
+
+
+def save_vibes(vibes):
+    """Write the whole word list back to the file."""
+    with open(FILE, "w", encoding="utf-8") as f:
+        json.dump(vibes, f, indent=2)
+
+#AI-WRITTEN
+def add_to_vibes(vibe):
+    """Save new words and return False if any word was already present."""
+    saved_words = load_vibes() #load the existing vibes from the file
+    seen_words = {word.casefold() for word in saved_words}
+    found_duplicate = False
+
+    for word in vibe["words"]:
+        word = word.strip()
+        normalized_word = word.casefold()
+        if normalized_word in seen_words:
+            found_duplicate = True #checks if the word is already present
+        else:
+            saved_words.append(word) #change the list of saved words by adding the new word
+            seen_words.add(normalized_word)
+
+    save_vibes(saved_words) # save the updated vibes back to the file
+    return not found_duplicate
