@@ -10,7 +10,6 @@ on the page. On the team diagram, it's the arrow from the username form
 - Invalid username: The page shows "user not found".
 
 ## One small change you could make by hand (for example: add a field, change a message, sort the results), and which lines you'd touch
-Perhaps at the main page with the search field, we provide a brief introduction for users to understand what this system does.
-
+I would open templates/home.html, find the <form>'s submit button (<button type="submit"> or <input type="submit">), and change its label text from 'LOG IN' to 'Find your vibes' 
 ## The commit where this code last changed (paste the link)
 https://github.com/gabhipgit/310-Group-Project/commit/02221db6b0a4a77c7850212f561d7cb8cc8d29e3
