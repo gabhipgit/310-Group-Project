@@ -164,15 +164,15 @@
       <div id="vibe-words" class="vibe-words" aria-label="Vibe words"></div>
       <p id="vibe-description" class="vibe-description"></p>
       <p id="vibe-empty" class="empty-message">
-        Gemini's vibe will appear here when its response is passed to this page.
+        The vibes are off: AI failed to generate vibes at the moment
       </p>
     </section>
   </main>
 
-  {% if resp is defined and resp.text is defined %}
-    {% set vibe_text = resp.text %}
-  {% elif resp is defined %}
-    {% set vibe_text = resp %}
+  {% if vibes is defined and vibes.text is defined %}
+    {% set vibe_text = vibes.text %}
+  {% elif vibes is defined %}
+    {% set vibe_text = vibes %}
   {% else %}
     {% set vibe_text = "" %}
   {% endif %}

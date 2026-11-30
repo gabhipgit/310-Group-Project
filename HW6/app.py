@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request   # request (Flask), not requests!
 from lastfm import get_recent_tracks
+from gemini import get_vibes
 
 
 app = Flask(__name__)
@@ -37,6 +38,8 @@ def data():
             if len(tracks) == 0:
                 return render_template("data.html", message="Not enough data: Listen to more music first")
     # 6. Otherwise → results page where users see their recent tracks
-            return render_template("data.html", tracks=tracks, user=user)
+            vibes = get_vibes(tracks)
+            return render_template("data.html", tracks=tracks, user=user, vibes=vibes)
+        
 
 
