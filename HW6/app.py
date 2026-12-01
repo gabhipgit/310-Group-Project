@@ -13,9 +13,8 @@ def home():
     return render_template("home.html")
 
 
-@app.route("/data", methods=["GET", "POST"])
+@app.route("/data", methods=["GET"])
 def data():
-    user = None
 
     # 1. Read the search term from the form
     user = request.args.get("username", "").strip()
@@ -25,20 +24,20 @@ def data():
         return render_template("home.html", message="Enter a username.")
     # 3. Checks if the user exists and API works
     else:
-        status_code, response = get_recent_tracks(user)
+        status_code, response = get_recent_tracks(user) #where lastfm api is called
         if not isinstance(response, dict) or "error" in response:
             return render_template("home.html", message="User not found")
         if status_code != 200:
             return render_template("home.html", message="API Error- Tracks Not Found")
         else:
-    # 4. retrieves their recent tracks
-            tracks = response.get("recenttracks", {}).get("track", [])
+    # 4. retrieves their recent tracks: where tracks data is extracted from the API response
+            tracks = response.get("recenttracks", {}).get("track", []) #within the json (dictionaries), takes the track list (not just the track's fields that we use)
    
     # 5. No results, or nothing useful to show? → home page + message
             if isinstance(tracks, dict):
                 tracks = [tracks]
 
-            if len(tracks) == 0:
+            if len(tracks) < 10: 
                 return render_template("data.html", message="Not enough data: Listen to more music first")
     # 6. Otherwise → results page where users see their recent tracks
             vibes = json.loads(get_vibes(tracks))

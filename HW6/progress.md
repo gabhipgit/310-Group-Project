@@ -6,7 +6,7 @@ In the video it takes a while for the results to load, please watch until the en
 <video controls src="Tracks&Poetry.mp4" title="Recording of HW6"></video>
 
 ## Flow diagram
-![Flow diagram](flow_diagram.png)
+![Flow diagram](flowDiagram.png)
 
 ## Py pages:
 - app.py (the routes)
