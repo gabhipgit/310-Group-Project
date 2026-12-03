@@ -3,6 +3,10 @@
 import json
 from pathlib import Path
 
+#Claud debugging recommendations
+import time
+from google.genai import errors
+
 FILE = Path(__file__).with_name("vibes.json")
 import os
 from dotenv import load_dotenv
@@ -12,6 +16,10 @@ from google import genai
 
 load_dotenv()
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+
+# Tried in order: your current model first, then fallbacks: AI Debug 
+MODELS = ["gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
+CACHE_FILE = Path(__file__).with_name("gemini_cache.json")  # separate from vibes.json
 
 def get_vibes(tracks):
 
@@ -30,11 +38,24 @@ def get_vibes(tracks):
         'Reply only as JSON: {"vibe": "one sentence", "words": ["a","b","c","d","e","f","g","h","i","j"]}'
     )
 
-    resp = client.models.generate_content(
-        model="gemini-3.5-flash",
-        contents=prompt,
-    )
-    return resp.text
+    # resp = client.models.generate_content(
+    #     model="gemini-3.5-flash",
+    #     contents=prompt,
+    # )
+    # return resp.text
+
+    #GEMINI DEBUG CODE RECCOMENDED
+    for model in ["gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]:
+        for attempt in range(2):
+            try:
+                resp = client.models.generate_content(
+                    model=model,
+                    contents=prompt,
+                )
+                return resp.text
+            except errors.ServerError:
+                time.sleep(2)  # overloaded, wait briefly then retry
+    return None  # every model was overloaded
 
 
 def load_vibes():
