@@ -1,0 +1,176 @@
+<!-- AI WRITTEN -->
+<!-- I asked AI to generate this template based off the hand-drawn wireframs from P2. 
+home.html shows the home page where users are prompted to enter their Last.fm username.
+error messages show up for empty or invalid usernames. 
+A message is displayed at the bottom to inform users that they need a Last.fm account to use the app. -->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tracks and Poetry</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, sans-serif;
+      color: #252525;
+      background: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      width: min(100% - 32px, 760px);
+      margin: 0 auto;
+      padding: 48px 0 56px;
+      flex: 1;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 24px 0 56px;
+      color: #ed1029;
+      font-size: clamp(2.7rem, 9vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: 0.04em;
+    }
+
+    h1 span {
+      display: block;
+      margin: 8px 0;
+      font-size: 1.2rem;
+      letter-spacing: 0;
+    }
+
+    form {
+      margin: 0 auto;
+      text-align: left;
+      max-width: 560px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #ed1029;
+      font-weight: 700;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    input {
+      min-width: 0;
+      flex: 1;
+      padding: 12px;
+      border: 3px solid #ed1029;
+      border-radius: 2px;
+      font: inherit;
+    }
+
+    button {
+      padding: 0 18px;
+      border: 2px solid #ed1029;
+      border-radius: 2px;
+      background: #fff;
+      color: #ed1029;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover,
+    button:focus-visible {
+      background: #ed1029;
+      color: #fff;
+    }
+
+    .message {
+      margin: 18px 0 0;
+      color: #c00;
+      font-weight: 700;
+    }
+
+    .welcome {
+      margin-top: 20px;
+      color: #267343;
+    }
+
+    footer {
+      padding: 20px 16px;
+      border-top: 2px solid #ed1029;
+      text-align: center;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    footer a {
+      color: #ed1029;
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding-top: 32px;
+      }
+
+      h1 {
+        margin-bottom: 44px;
+      }
+
+      .form-row {
+        flex-direction: column;
+      }
+
+      button {
+        min-height: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>TRACKS <span>and</span> POETRY</h1>
+
+    <form method="get" action="/data">
+      <label for="username">Last.fm username:</label>
+      <div class="form-row">
+        <input
+          id="username"
+          name="username"
+          type="text"
+          placeholder="Enter your Last.fm username"
+          value="{{ submitted_username }}"
+          autocomplete="username"
+          required
+        >
+        <button type="submit">LOG IN</button>
+      </div>
+      {% if message %}
+        <p class="message" role="alert">{{ message }}</p>
+      {% endif %}
+      {% if user %}
+        <p class="welcome">Welcome, {{ user }}!</p>
+      {% endif %}
+    </form>
+  </main>
+
+  <footer>
+    <p>This app uses your listening history from Last.fm. You need a Last.fm account first.
+      <a href="https://www.last.fm/join">Sign up for Last.fm</a>.
+    </p>
+  </footer>
+</body>
+</html>

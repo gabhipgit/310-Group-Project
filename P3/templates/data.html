@@ -1,0 +1,214 @@
+<!-- AI WRITTEN -->
+<!-- I asked AI to generate this template based off the hand-drawn wireframs from P2. 
+data.html shows the page where a user can see their 10 most recent tracks on the left
+and their vibe/vibe words on the right.  -->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tracks and Vibe for {{ user }}</title>
+  <style>
+    :root {
+      font-family: Arial, sans-serif;
+      color: #252525;
+      background: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 28px 20px;
+      border-bottom: 2px solid #ed1029;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      color: #ed1029;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+    }
+
+    header a {
+      display: inline-block;
+      margin-top: 12px;
+      color: #ed1029;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      width: min(100% - 32px, 1100px);
+      margin: 36px auto;
+    }
+
+    section {
+      padding: 24px;
+      border: 2px solid #ed1029;
+      border-radius: 4px;
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      color: #ed1029;
+      font-size: 1.5rem;
+    }
+
+    .track-list {
+      margin: 0;
+      padding-left: 28px;
+    }
+
+    .track-list li {
+      padding: 0 0 14px 4px;
+    }
+
+    .track-title,
+    .track-artist {
+      display: block;
+    }
+
+    .track-title {
+      font-weight: 700;
+    }
+
+    .track-artist {
+      margin-top: 3px;
+      color: #555;
+    }
+
+    .vibe-words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .vibe-word {
+      padding: 8px 14px;
+      border: 2px solid #ed1029;
+      border-radius: 999px;
+      color: #ed1029;
+      font-weight: 700;
+    }
+
+    .vibe-description {
+      line-height: 1.6;
+    }
+
+    .empty-message {
+      color: #666;
+    }
+
+    @media (max-width: 700px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tracks &amp; Vibe for {{ user }}</h1>
+    <a href="/">Search another username</a>
+  </header>
+
+  {% set recent_tracks = [] %}
+  {% if tracks is mapping and tracks.recenttracks is defined %}
+    {% set recent_tracks = tracks.recenttracks.track|default([]) %}
+  {% elif tracks is sequence and tracks is not string and tracks|length > 1 %}
+    {% if tracks[1] is mapping and tracks[1].recenttracks is defined %}
+      {% set recent_tracks = tracks[1].recenttracks.track|default([]) %}
+    {% else %}
+      {% set recent_tracks = tracks %}
+    {% endif %}
+  {% endif %}
+  {% if recent_tracks is mapping %}
+    {% set recent_tracks = [recent_tracks] %}
+  {% endif %}
+
+  <main>
+    <section aria-labelledby="tracks-heading">
+      <h2 id="tracks-heading">Last 10 Tracks</h2>
+      {% if recent_tracks %}
+        <ol class="track-list">
+          {% for track in recent_tracks[:10] %}
+            <li>
+              {% if track is mapping %}
+                {% set artist = track.get("artist", {}) %}
+                <span class="track-title">{{ track.get("name", "Unknown track") }}</span>
+                <span class="track-artist">
+                  {% if artist is mapping %}
+                    {{ artist.get("#text", artist.get("name", "Unknown artist")) }}
+                  {% else %}
+                    {{ artist or "Unknown artist" }}
+                  {% endif %}
+                </span>
+              {% else %}
+                <span class="track-title">{{ track }}</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <p class="empty-message">No recent tracks were found.</p>
+      {% endif %}
+    </section>
+
+    <section aria-labelledby="vibe-heading">
+      <h2 id="vibe-heading">Your Vibe</h2>
+      <div id="vibe-words" class="vibe-words" aria-label="Vibe words"></div>
+      <p id="vibe-description" class="vibe-description"></p>
+      <p id="vibe-empty" class="empty-message">
+        The vibes are off: AI failed to generate vibes at the moment
+      </p>
+    </section>
+  </main>
+
+  {% if vibes is defined and vibes.text is defined %}
+    {% set vibe_text = vibes.text %}
+  {% elif vibes is defined %}
+    {% set vibe_text = vibes %}
+  {% else %}
+    {% set vibe_text = "" %}
+  {% endif %}
+  <script id="vibe-response" type="application/json">{{ vibe_text|tojson }}</script>
+  <script>
+    const responseText = JSON.parse(
+      document.getElementById("vibe-response").textContent
+    );
+    const wordsContainer = document.getElementById("vibe-words");
+    const description = document.getElementById("vibe-description");
+    const emptyMessage = document.getElementById("vibe-empty");
+
+    try {
+      const vibe = typeof responseText === "string"
+        ? JSON.parse(responseText)
+        : responseText;
+      const words = Array.isArray(vibe.words) ? vibe.words : [];
+
+      words.forEach((word) => {
+        const label = document.createElement("span");
+        label.className = "vibe-word";
+        label.textContent = word;
+        wordsContainer.appendChild(label);
+      });
+
+      description.textContent = vibe.vibe || "";
+      emptyMessage.hidden = words.length > 0 || Boolean(vibe.vibe);
+    } catch {
+      description.textContent = responseText || "";
+      emptyMessage.hidden = Boolean(responseText);
+    }
+  </script>
+</body>
+</html>
