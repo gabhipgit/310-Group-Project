@@ -1,3 +1,6 @@
+# AI-ASSISTED: Used AI to implement parse_vibe_response() 
+# and regenerate_vibes() (prompting Gemini to avoid previously rejected vibe words with model fallback retries).
+
 # lesson.py: list of vibes, saved in lesson.json.
 # The pattern for saved data: load -> change -> save.
 import json
@@ -86,3 +89,104 @@ def add_to_vibes(vibe):
 
     save_vibes(saved_words) # save the updated vibes back to the file
     return not found_duplicate
+
+import re
+
+
+def parse_vibe_response(raw):
+    """Parse Gemini text/dict output into {'vibe': str, 'words': list[str]}."""
+    if raw is None:
+        return None
+    if isinstance(raw, dict):
+        parsed = raw
+    else:
+        text = str(raw).strip()
+        if not text:
+            return None
+
+        # Strip ```json ... ``` wrappers if Gemini includes markdown fences
+        fenced = re.search(r"```(?:json)?\s*(.*?)\s*```", text, flags=re.DOTALL | re.IGNORECASE)
+        if fenced:
+            text = fenced.group(1).strip()
+
+        try:
+            parsed = json.loads(text)
+        except json.JSONDecodeError:
+            return None
+
+    if not isinstance(parsed, dict):
+        return None
+
+    raw_words = parsed.get("words", [])
+    if not isinstance(raw_words, list):
+        raw_words = []
+
+    cleaned_words = []
+    seen = set()
+    for item in raw_words:
+        word = str(item).strip()
+        if word and word.casefold() not in seen:
+            seen.add(word.casefold())
+            cleaned_words.append(word)
+
+    return {
+        "vibe": str(parsed.get("vibe", "")).strip(),
+        "words": cleaned_words[:10],
+    }
+
+
+def regenerate_vibes(tracks, previous_words=None):
+    """Generate a new set of vibe words when the user dislikes/declines the current vibe words.
+
+    Avoids reusing previous_words so the user gets fresh imagery words after choosing No.
+    """
+    previous_words = previous_words or []
+    prev_set = {str(w).strip().casefold() for w in previous_words if str(w).strip()}
+
+    track_lines = []
+    for track in tracks:
+        title = track.get("name", "Unknown track")
+        artist_info = track.get("artist", {})
+        artist = (
+            artist_info.get("#text", "Unknown artist")
+            if isinstance(artist_info, dict)
+            else str(artist_info)
+        )
+        track_lines.append(f"{title} - {artist}")
+
+    avoid_note = ""
+    if previous_words:
+        avoid_note = (
+            "The user did not like these previous vibe words, so do NOT reuse them: "
+            + ", ".join(str(w) for w in previous_words)
+            + ".\n"
+        )
+
+    prompt = (
+        "Here are someone's recent songs:\n"
+        + "\n".join(track_lines)
+        + "\n\n"
+        + avoid_note
+        + "Give 10 concrete imagery words (like rain, moon, road, fire) "
+        "that capture a fresh vibe and would appear in poems.\n"
+        'Reply only as JSON: {"vibe": "one sentence", "words": '
+        '["a","b","c","d","e","f","g","h","i","j"]}'
+    )
+
+    # Uses the same fallback model list and retry loop as get_vibes
+    for model in MODELS:
+        for _ in range(2):
+            try:
+                resp = client.models.generate_content(
+                    model=model,
+                    contents=prompt,
+                )
+                parsed = parse_vibe_response(getattr(resp, "text", None))
+                if parsed and parsed.get("words"):
+                    filtered = [w for w in parsed["words"] if w.casefold() not in prev_set]
+                    if filtered:
+                        parsed["words"] = filtered[:10]
+                    return parsed
+            except errors.ServerError:
+                time.sleep(2)
+    return None

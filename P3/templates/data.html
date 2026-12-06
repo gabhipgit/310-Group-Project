@@ -2,213 +2,431 @@
 <!-- I asked AI to generate this template based off the hand-drawn wireframs from P2. 
 data.html shows the page where a user can see their 10 most recent tracks on the left
 and their vibe/vibe words on the right.  -->
+<!-- Shows recent tracks on the left, vibe words + confirmation flow on the right,
+     and one-by-one poem browsing with error/empty states below. -->
 
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tracks and Vibe for {{ user }}</title>
-  <style>
-    :root {
-      font-family: Arial, sans-serif;
-      color: #252525;
-      background: #fff;
-    }
+     <!doctype html>
+     <html lang="en">
+     <head>
+       <meta charset="utf-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1">
+       <title>Tracks and Vibe for {{ user }}</title>
+       <style>
+         :root {
+           font-family: Arial, sans-serif;
+           color: #252525;
+           background: #fff;
+         }
+     
+         * {
+           box-sizing: border-box;
+         }
+     
+         body {
+           margin: 0;
+           min-height: 100vh;
+         }
+     
+         header {
+           padding: 28px 20px;
+           border-bottom: 2px solid #ed1029;
+           text-align: center;
+         }
+     
+         h1 {
+           margin: 0;
+           color: #ed1029;
+           font-size: clamp(1.8rem, 5vw, 3rem);
+         }
+     
+         header a {
+           display: inline-block;
+           margin-top: 12px;
+           color: #ed1029;
+         }
+     
+         main {
+           display: grid;
+           grid-template-columns: repeat(2, minmax(0, 1fr));
+           gap: 28px;
+           width: min(100% - 32px, 1120px);
+           margin: 36px auto;
+         }
+     
+         section {
+           padding: 24px;
+           border: 2px solid #ed1029;
+           border-radius: 4px;
+         }
+     
+         .poems-section {
+           grid-column: 1 / -1;
+         }
+     
+         h2 {
+           margin: 0 0 20px;
+           color: #ed1029;
+           font-size: 1.5rem;
+         }
+     
+         .track-list {
+           margin: 0;
+           padding-left: 28px;
+         }
+     
+         .track-list li {
+           padding: 0 0 14px 4px;
+         }
+     
+         .track-title,
+         .track-artist {
+           display: block;
+         }
+     
+         .track-title {
+           font-weight: 700;
+         }
+     
+         .track-artist {
+           margin-top: 3px;
+           color: #555;
+         }
+     
+         .vibe-words {
+           display: flex;
+           flex-wrap: wrap;
+           gap: 10px;
+           margin-bottom: 20px;
+         }
+     
+         .vibe-word {
+           padding: 8px 14px;
+           border: 2px solid #ed1029;
+           border-radius: 999px;
+           color: #ed1029;
+           font-weight: 700;
+         }
+     
+         .vibe-description {
+           line-height: 1.6;
+           margin-bottom: 18px;
+         }
+     
+         .action-row {
+           display: flex;
+           flex-wrap: wrap;
+           gap: 12px;
+           margin-top: 12px;
+         }
+     
+         button {
+           padding: 10px 16px;
+           border: 2px solid #ed1029;
+           border-radius: 2px;
+           background: #fff;
+           color: #ed1029;
+           font-weight: 700;
+           cursor: pointer;
+         }
+     
+         button:hover,
+         button:focus-visible {
+           background: #ed1029;
+           color: #fff;
+         }
+     
+         button:disabled {
+           opacity: 0.45;
+           cursor: not-allowed;
+         }
+     
+         .poem-card {
+           padding: 20px;
+           border: 1px solid #ddd;
+           border-radius: 4px;
+           background: #fafafa;
+         }
+     
+         .poem-meta {
+           color: #555;
+           margin-bottom: 14px;
+           font-size: 0.95rem;
+         }
+     
+         .poem-lines {
+           white-space: pre-line;
+           line-height: 1.7;
+           margin: 0 0 18px;
+         }
+     
+         .poem-nav {
+           display: flex;
+           align-items: center;
+           justify-content: space-between;
+           gap: 12px;
+         }
+     
+         .error-box {
+           padding: 14px 16px;
+           border: 2px solid #c00;
+           background: #fff5f5;
+           color: #900;
+           font-weight: 700;
+           border-radius: 4px;
+           margin-bottom: 14px;
+         }
+     
+         .empty-message {
+           color: #666;
+         }
+     
+         @media (max-width: 700px) {
+           main {
+             grid-template-columns: 1fr;
+           }
+     
+           .poems-section {
+             grid-column: auto;
+           }
+         }
+       </style>
+     </head>
+     <body>
+       <header>
+         <h1>Tracks &amp; Vibe for {{ user }}</h1>
+         <a href="/">Search another username</a>
+       </header>
+     
+       {% set recent_tracks = [] %}
+       {% if tracks is mapping and tracks.recenttracks is defined %}
+         {% set recent_tracks = tracks.recenttracks.track|default([]) %}
+       {% elif tracks is sequence and tracks is not string %}
+         {% if tracks|length > 1 and tracks[1] is mapping and tracks[1].recenttracks is defined %}
+           {% set recent_tracks = tracks[1].recenttracks.track|default([]) %}
+         {% else %}
+           {% set recent_tracks = tracks %}
+         {% endif %}
+       {% endif %}
+       {% if recent_tracks is mapping %}
+         {% set recent_tracks = [recent_tracks] %}
+       {% endif %}
+     
+       {% if message %}
+         <main>
+           <section class="poems-section">
+             <p class="empty-message">{{ message }}</p>
+           </section>
+         </main>
+       {% else %}
+         <main>
+           <section aria-labelledby="tracks-heading">
+             <h2 id="tracks-heading">Last 10 Tracks</h2>
+             {% if recent_tracks %}
+               <ol class="track-list">
+                 {% for track in recent_tracks[:10] %}
+                   <li>
+                     {% if track is mapping %}
+                       {% set artist = track.get("artist", {}) %}
+                       <span class="track-title">{{ track.get("name", "Unknown track") }}</span>
+                       <span class="track-artist">
+                         {% if artist is mapping %}
+                           {{ artist.get("#text", artist.get("name", "Unknown artist")) }}
+                         {% else %}
+                           {{ artist or "Unknown artist" }}
+                         {% endif %}
+                       </span>
+                     {% else %}
+                       <span class="track-title">{{ track }}</span>
+                     {% endif %}
+                   </li>
+                 {% endfor %}
+               </ol>
+             {% else %}
+               <p class="empty-message">No recent tracks were found.</p>
+             {% endif %}
+           </section>
+     
+           <section aria-labelledby="vibe-heading">
+             <h2 id="vibe-heading">Your Vibe</h2>
+             <div id="vibe-words" class="vibe-words" aria-label="Vibe words"></div>
+             <p id="vibe-description" class="vibe-description"></p>
+             <p id="vibe-empty" class="empty-message">
+               The vibes are off: AI failed to generate vibes at the moment
+             </p>
+     
+             {% set current_vibe_obj = vibe_data if vibe_data is defined and vibe_data else (vibes if vibes is defined and vibes else {}) %}
+             {% set current_words = current_vibe_obj.words if current_vibe_obj is mapping and current_vibe_obj.words is defined else [] %}
+             {% set current_vibe_text = current_vibe_obj.vibe if current_vibe_obj is mapping and current_vibe_obj.vibe is defined else "" %}
+     
+             <form id="vibe-action-form" method="post" action="/data">
+               <input type="hidden" name="username" value="{{ user }}">
+               <input type="hidden" id="vibe-action-input" name="action" value="confirm">
+               <input type="hidden" name="confirmed_words" value="{{ current_words | tojson | forceescape }}">
+               <input type="hidden" name="prev_words" value="{{ current_words | tojson | forceescape }}">
+               <input type="hidden" name="vibe_summary" value="{{ current_vibe_text }}">
+     
+               <div class="action-row">
+                 <button type="button" id="yes-btn" {% if not current_words %}disabled{% endif %}>
+                   Yes: Find Poems
+                 </button>
+                 <button type="button" id="no-btn">
+                   No: New Vibe Words
+                 </button>
+               </div>
+             </form>
+           </section>
+     
+           <section class="poems-section" aria-labelledby="poems-heading">
+             <h2 id="poems-heading">Matched Poems (Up to 5)</h2>
+     
+             {% if poem_error is defined and poem_error %}
+               <div class="error-box" role="alert">{{ poem_error }}</div>
+             {% endif %}
+     
+             {% if poems is defined and poems %}
+               <div class="poem-card">
+                 <h3 id="poem-title" style="margin: 0 0 6px;"></h3>
+                 <div id="poem-meta" class="poem-meta"></div>
+                 <p id="poem-lines" class="poem-lines"></p>
+                 <div class="poem-nav">
+                   <button type="button" id="prev-poem-btn">Previous Poem</button>
+                   <span id="poem-counter"></span>
+                   <button type="button" id="next-poem-btn">Next Poem</button>
+                 </div>
+               </div>
+             {% elif not (poem_error is defined and poem_error) %}
+               <p class="empty-message">
+                 Confirm your vibe words in the prompt to view up to 5 poems one by one.
+               </p>
+             {% endif %}
+           </section>
+         </main>
+       {% endif %}
+     
+       {% if vibe_data is defined and vibe_data %}
+         {% set vibe_payload = vibe_data %}
+       {% elif vibes is defined and vibes.text is defined %}
+         {% set vibe_payload = vibes.text %}
+       {% elif vibes is defined %}
+         {% set vibe_payload = vibes %}
+       {% else %}
+         {% set vibe_payload = "" %}
+       {% endif %}
+     
+       <script id="vibe-response" type="application/json">{{ vibe_payload | tojson }}</script>
+       <script id="poems-json" type="application/json">{{ (poems if poems is defined and poems else []) | tojson }}</script>
+       <script>
+         const responseText = JSON.parse(
+           document.getElementById("vibe-response").textContent
+         );
+         const wordsContainer = document.getElementById("vibe-words");
+         const description = document.getElementById("vibe-description");
+         const emptyMessage = document.getElementById("vibe-empty");
+     
+         let parsedWords = [];
+         let parsedVibe = "";
+     
+         try {
+           const vibe = typeof responseText === "string"
+             ? JSON.parse(responseText)
+             : responseText;
+           parsedWords = vibe && Array.isArray(vibe.words) ? vibe.words : [];
+           parsedVibe = vibe && vibe.vibe ? vibe.vibe : "";
+     
+           if (wordsContainer) {
+             parsedWords.forEach((word) => {
+               const label = document.createElement("span");
+               label.className = "vibe-word";
+               label.textContent = word;
+               wordsContainer.appendChild(label);
+             });
+           }
+     
+           if (description) {
+             description.textContent = parsedVibe;
+           }
+           if (emptyMessage) {
+             emptyMessage.hidden = parsedWords.length > 0 || Boolean(parsedVibe);
+           }
+         } catch {
+           if (description) {
+             description.textContent = responseText || "";
+           }
+           if (emptyMessage) {
+             emptyMessage.hidden = Boolean(responseText);
+           }
+         }
+     
+         const shouldPrompt = {{ "false" if (confirmed is defined and confirmed) else "true" }};
+         const hasMessage = {{ "true" if (message is defined and message) else "false" }};
+         const form = document.getElementById("vibe-action-form");
+         const actionInput = document.getElementById("vibe-action-input");
+         const yesBtn = document.getElementById("yes-btn");
+         const noBtn = document.getElementById("no-btn");
+     
+         function submitChoice(isYes) {
+           if (!form || !actionInput) return;
+           actionInput.value = isYes ? "confirm" : "regen";
+           form.submit();
+         }
+     
+         if (yesBtn) {
+           yesBtn.addEventListener("click", () => submitChoice(true));
+         }
+         if (noBtn) {
+           noBtn.addEventListener("click", () => submitChoice(false));
+         }
+     
+         if (!hasMessage && shouldPrompt && parsedWords.length > 0) {
+           const agreed = window.confirm(
+             "Do you agree with these vibe words?\n\n" +
+             parsedWords.join(", ") +
+             "\n\nClick OK (Yes) to search up to 5 poems, or Cancel (No) to generate a new set of vibe words."
+           );
+           submitChoice(agreed);
+         }
+     
+         const poems = JSON.parse(
+           document.getElementById("poems-json").textContent || "[]"
+         );
+         let currentIndex = 0;
+         const titleEl = document.getElementById("poem-title");
+         const metaEl = document.getElementById("poem-meta");
+         const linesEl = document.getElementById("poem-lines");
+         const counterEl = document.getElementById("poem-counter");
+         const prevBtn = document.getElementById("prev-poem-btn");
+         const nextBtn = document.getElementById("next-poem-btn");
+     
+         function renderPoem(idx) {
+           if (!Array.isArray(poems) || !poems.length || !titleEl || !metaEl || !linesEl || !counterEl) {
+             return;
+           }
+           currentIndex = Math.max(0, Math.min(idx, poems.length - 1));
+           const poem = poems[currentIndex];
+           titleEl.textContent = poem.title || "Untitled";
+           metaEl.textContent =
+             "By " + (poem.author || "Unknown") +
+             (poem.matched_word ? "  |  Matched word: " + poem.matched_word : "");
+           linesEl.textContent = Array.isArray(poem.lines)
+             ? poem.lines.join("\n")
+             : (poem.lines || "");
+           counterEl.textContent = "Poem " + (currentIndex + 1) + " of " + poems.length;
+     
+           if (prevBtn) prevBtn.disabled = currentIndex === 0;
+           if (nextBtn) nextBtn.disabled = currentIndex === poems.length - 1;
+         }
+     
+         if (prevBtn) {
+           prevBtn.addEventListener("click", () => renderPoem(currentIndex - 1));
+         }
+         if (nextBtn) {
+           nextBtn.addEventListener("click", () => renderPoem(currentIndex + 1));
+         }
+     
+         if (Array.isArray(poems) && poems.length > 0) {
+           renderPoem(0);
+         }
+       </script>
+     </body>
+     </html>
 
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-    }
-
-    header {
-      padding: 28px 20px;
-      border-bottom: 2px solid #ed1029;
-      text-align: center;
-    }
-
-    h1 {
-      margin: 0;
-      color: #ed1029;
-      font-size: clamp(1.8rem, 5vw, 3rem);
-    }
-
-    header a {
-      display: inline-block;
-      margin-top: 12px;
-      color: #ed1029;
-    }
-
-    main {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
-      width: min(100% - 32px, 1100px);
-      margin: 36px auto;
-    }
-
-    section {
-      padding: 24px;
-      border: 2px solid #ed1029;
-      border-radius: 4px;
-    }
-
-    h2 {
-      margin: 0 0 20px;
-      color: #ed1029;
-      font-size: 1.5rem;
-    }
-
-    .track-list {
-      margin: 0;
-      padding-left: 28px;
-    }
-
-    .track-list li {
-      padding: 0 0 14px 4px;
-    }
-
-    .track-title,
-    .track-artist {
-      display: block;
-    }
-
-    .track-title {
-      font-weight: 700;
-    }
-
-    .track-artist {
-      margin-top: 3px;
-      color: #555;
-    }
-
-    .vibe-words {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .vibe-word {
-      padding: 8px 14px;
-      border: 2px solid #ed1029;
-      border-radius: 999px;
-      color: #ed1029;
-      font-weight: 700;
-    }
-
-    .vibe-description {
-      line-height: 1.6;
-    }
-
-    .empty-message {
-      color: #666;
-    }
-
-    @media (max-width: 700px) {
-      main {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>Tracks &amp; Vibe for {{ user }}</h1>
-    <a href="/">Search another username</a>
-  </header>
-
-  {% set recent_tracks = [] %}
-  {% if tracks is mapping and tracks.recenttracks is defined %}
-    {% set recent_tracks = tracks.recenttracks.track|default([]) %}
-  {% elif tracks is sequence and tracks is not string and tracks|length > 1 %}
-    {% if tracks[1] is mapping and tracks[1].recenttracks is defined %}
-      {% set recent_tracks = tracks[1].recenttracks.track|default([]) %}
-    {% else %}
-      {% set recent_tracks = tracks %}
-    {% endif %}
-  {% endif %}
-  {% if recent_tracks is mapping %}
-    {% set recent_tracks = [recent_tracks] %}
-  {% endif %}
-
-  <main>
-    <section aria-labelledby="tracks-heading">
-      <h2 id="tracks-heading">Last 10 Tracks</h2>
-      {% if recent_tracks %}
-        <ol class="track-list">
-          {% for track in recent_tracks[:10] %}
-            <li>
-              {% if track is mapping %}
-                {% set artist = track.get("artist", {}) %}
-                <span class="track-title">{{ track.get("name", "Unknown track") }}</span>
-                <span class="track-artist">
-                  {% if artist is mapping %}
-                    {{ artist.get("#text", artist.get("name", "Unknown artist")) }}
-                  {% else %}
-                    {{ artist or "Unknown artist" }}
-                  {% endif %}
-                </span>
-              {% else %}
-                <span class="track-title">{{ track }}</span>
-              {% endif %}
-            </li>
-          {% endfor %}
-        </ol>
-      {% else %}
-        <p class="empty-message">No recent tracks were found.</p>
-      {% endif %}
-    </section>
-
-    <section aria-labelledby="vibe-heading">
-      <h2 id="vibe-heading">Your Vibe</h2>
-      <div id="vibe-words" class="vibe-words" aria-label="Vibe words"></div>
-      <p id="vibe-description" class="vibe-description"></p>
-      <p id="vibe-empty" class="empty-message">
-        The vibes are off: AI failed to generate vibes at the moment
-      </p>
-    </section>
-  </main>
-
-  {% if vibes is defined and vibes.text is defined %}
-    {% set vibe_text = vibes.text %}
-  {% elif vibes is defined %}
-    {% set vibe_text = vibes %}
-  {% else %}
-    {% set vibe_text = "" %}
-  {% endif %}
-  <script id="vibe-response" type="application/json">{{ vibe_text|tojson }}</script>
-  <script>
-    const responseText = JSON.parse(
-      document.getElementById("vibe-response").textContent
-    );
-    const wordsContainer = document.getElementById("vibe-words");
-    const description = document.getElementById("vibe-description");
-    const emptyMessage = document.getElementById("vibe-empty");
-
-    try {
-      const vibe = typeof responseText === "string"
-        ? JSON.parse(responseText)
-        : responseText;
-      const words = Array.isArray(vibe.words) ? vibe.words : [];
-
-      words.forEach((word) => {
-        const label = document.createElement("span");
-        label.className = "vibe-word";
-        label.textContent = word;
-        wordsContainer.appendChild(label);
-      });
-
-      description.textContent = vibe.vibe || "";
-      emptyMessage.hidden = words.length > 0 || Boolean(vibe.vibe);
-    } catch {
-      description.textContent = responseText || "";
-      emptyMessage.hidden = Boolean(responseText);
-    }
-  </script>
-</body>
-</html>
