@@ -1,8 +1,12 @@
 # README
 
-## Flora: Who it's for: the specific group, and the problem they have
+## Who it's for:
+Tracks and Poetry is for music listeners and poetry readers who already track what they play on Last.fm and want a creative way to connect their current listening habits with literature.
 
-## Flora: What they get: what your project gives them that they can't get from your sources in separate tabs, or from an app that already exists
+Their main friction is that searching a poetry database with random keywords often turns up generic, mismatched, or zero results.
+
+## What they get:
+Users get a single guided flow that turns their last 10 tracks into concrete vibe words. They can approve or regenerate those words, and then receive up to 5 matching poems to read one at a time. Existing music apps show stats or playlists, but they don't match those records to concrete imagery words and corresponding poems.
 
 ## Design choices, and why: where it lives: 
 
