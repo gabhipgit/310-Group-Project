@@ -38,23 +38,19 @@ def get_vibes(tracks):
         'Reply only as JSON: {"vibe": "one sentence", "words": ["a","b","c","d","e","f","g","h","i","j"]}'
     )
 
-    # resp = client.models.generate_content(
-    #     model="gemini-3.5-flash",
-    #     contents=prompt,
-    # )
-    # return resp.text
 
-    #GEMINI DEBUG CODE RECCOMENDED
-    for model in ["gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]:
-        for attempt in range(2):
-            try:
+    #AI Generated 
+    # code to find gemini api that will work and not bug out 
+    for model in ["gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]: #loop that tries diff gemini api's in case one doesn't work
+        for attempt in range(2): #two "attempt"s for each model
+            try: # try to run the prompt per attempt
                 resp = client.models.generate_content(
                     model=model,
                     contents=prompt,
                 )
-                return resp.text
-            except errors.ServerError:
-                time.sleep(2)  # overloaded, wait briefly then retry
+                return resp.text #if yes, return the prompt response 
+            except errors.ServerError: #if tries don't work, and it's a server error
+                time.sleep(2)  # overloaded, wait briefly before a second attempt 
     return None  # every model was overloaded
 
 
