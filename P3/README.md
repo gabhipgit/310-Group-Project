@@ -40,7 +40,7 @@ source venv/bin/activate'
 ## What's hand-written vs. AI-generated: a one-sentence summary and a link to your P3/ai_use.md with more details. 
 The HTML Pages, and any code sections listed as AI-Written (usually created to debug certain sections throughout this folder) were AI-generated with careful AI promting, including inputting specs, checks, and asking for explainations; However, everything else, including comments describing AI generated code were hand-written. 
 
-Link to ai_use.md here: C:\Users\Gah01\OneDrive\Documents\310-Group-Project\P3\ai_use.md
+Link to ai_use.md here: https://vscode.dev/github/gabhipgit/310-Group-Project/blob/main/P3/ai_use.md 
 
 ## Limitations and next steps: be honest; this is a sign you know your project, not a weakness. 
 Limitations:
