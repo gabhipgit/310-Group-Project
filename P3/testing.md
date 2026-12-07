@@ -15,8 +15,8 @@
 ### Tester 3: UW Student who's frequently an avid music listener and enjoys seeing his music stats analyzed. 
 * **How they're in our audience:** This tester fits well with our targeted audience because they enjoy tracking their listening stats, and has enough technical knowledge to navigate our app without getting too lost on how to operate this tech. Also he enjoys seeing how his listening stats can be used to personalize other experiences for him. 
 * **What we asked them to do:** Since LastFm's api now requires a pro account, we asked him to just test out the website from our personal computer: Stating from the step of running the flask app command. 
-* **What we saw:**
-* **Change made because of it:**
+* **What we saw:** Was a little confused because of the long wait time, and only realized they were still waiting for the API by seeing the loading wheel on the tab. They liked seeing the poems once it finally got to that part though. 
+* **Change made because of it:** Add a loading message if username is valid. 
 
 ---
 

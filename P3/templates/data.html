@@ -17,7 +17,7 @@ and their vibe/vibe words on the right.  -->
          :root {
            font-family: Arial, sans-serif;
            color: #252525;
-           background: #fff;
+           background: #f2f0ef;
          }
      
          * {
@@ -27,11 +27,13 @@ and their vibe/vibe words on the right.  -->
          body {
            margin: 0;
            min-height: 100vh;
+           background: #ed1029;
          }
      
          header {
            padding: 28px 20px;
            border-bottom: 2px solid #ed1029;
+           background: #f2f0ef;
            text-align: center;
          }
      
@@ -58,7 +60,23 @@ and their vibe/vibe words on the right.  -->
          section {
            padding: 24px;
            border: 2px solid #ed1029;
-           border-radius: 4px;
+           border-radius: 6px;
+           background: #f2f0ef;
+         }
+
+         .icon-section {
+           position: relative;
+           padding-bottom: 68px;
+         }
+
+         .section-icon {
+           position: absolute;
+           right: 18px;
+           bottom: 16px;
+           width: 32px;
+           height: 32px;
+           color: #ed1029;
+           pointer-events: none;
          }
      
          .poems-section {
@@ -105,8 +123,9 @@ and their vibe/vibe words on the right.  -->
          .vibe-word {
            padding: 8px 14px;
            border: 2px solid #ed1029;
-           border-radius: 999px;
-           color: #ed1029;
+           border-radius: 6px;
+           background: #ed1029;
+           color: #f2f0ef;
            font-weight: 700;
          }
      
@@ -125,8 +144,8 @@ and their vibe/vibe words on the right.  -->
          button {
            padding: 10px 16px;
            border: 2px solid #ed1029;
-           border-radius: 2px;
-           background: #fff;
+           border-radius: 6px;
+           background: #f2f0ef;
            color: #ed1029;
            font-weight: 700;
            cursor: pointer;
@@ -135,7 +154,7 @@ and their vibe/vibe words on the right.  -->
          button:hover,
          button:focus-visible {
            background: #ed1029;
-           color: #fff;
+           color: #f2f0ef;
          }
      
          button:disabled {
@@ -146,7 +165,7 @@ and their vibe/vibe words on the right.  -->
          .poem-ready-banner {
            padding: 12px 16px;
            border: 2px solid #ed1029;
-           border-radius: 4px;
+           border-radius: 6px;
            background: #fff5f6;
            color: #ed1029;
            font-weight: 700;
@@ -156,7 +175,7 @@ and their vibe/vibe words on the right.  -->
          .poem-card {
            padding: 20px;
            border: 1px solid #ddd;
-           border-radius: 4px;
+           border-radius: 6px;
            background: #fafafa;
            scroll-margin-top: 20px;
          }
@@ -197,7 +216,7 @@ and their vibe/vibe words on the right.  -->
            background: #fff5f5;
            color: #900;
            font-weight: 700;
-           border-radius: 4px;
+           border-radius: 6px;
            margin-bottom: 14px;
          }
      
@@ -244,7 +263,7 @@ and their vibe/vibe words on the right.  -->
          </main>
        {% else %}
          <main>
-           <section aria-labelledby="tracks-heading">
+           <section class="icon-section" aria-labelledby="tracks-heading">
              <h2 id="tracks-heading">Last 10 Tracks</h2>
              {% if recent_tracks %}
                <ol class="track-list">
@@ -269,9 +288,12 @@ and their vibe/vibe words on the right.  -->
              {% else %}
                <p class="empty-message">No recent tracks were found.</p>
              {% endif %}
+             <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+               <path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h6V3h-8z"/>
+             </svg>
            </section>
      
-           <section aria-labelledby="vibe-heading">
+           <section class="icon-section" aria-labelledby="vibe-heading">
              <h2 id="vibe-heading">Your Vibe</h2>
              <div id="vibe-words" class="vibe-words" aria-label="Vibe words"></div>
              <p id="vibe-description" class="vibe-description"></p>
@@ -299,6 +321,9 @@ and their vibe/vibe words on the right.  -->
                  </button>
                </div>
              </form>
+             <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+               <path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.42l-2.34-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/>
+             </svg>
            </section>
      
            <section id="poem-section" class="poems-section" aria-labelledby="poems-heading">

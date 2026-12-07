@@ -8,7 +8,7 @@ from gemini import (
     get_vibes,
     regenerate_vibes,
     parse_vibe_response,
-    add_to_vibes,
+    add_to_saved_poems,
 )
 from poetry import fetch_poems_for_words
 
@@ -86,7 +86,6 @@ def data():
         regenerated = regenerate_vibes(tracks, previous_words=prev_words)
         if regenerated and regenerated.get("words"):
             vibe_data = regenerated
-            add_to_vibes(vibe_data)
         else:
             vibe_data = {"vibe": "", "words": prev_words}
             poem_error = (
@@ -99,18 +98,16 @@ def data():
         vibe_summary = (request.form.get("vibe_summary") or "").strip()
         vibe_data = {"vibe": vibe_summary, "words": words}
         confirmed = True
-        if words:
-            add_to_vibes(vibe_data)
         result = fetch_poems_for_words(words, max_poems=5)
         poems = result["poems"]
         poem_error = result["error"]
+        add_to_saved_poems(words, poems)
 
     else:
         raw = get_vibes(tracks)
         parsed = parse_vibe_response(raw)
         if parsed and parsed.get("words"):
             vibe_data = parsed
-            add_to_vibes(vibe_data)
         else:
             vibe_data = {"vibe": "", "words": []}
             poem_error = "Could not generate vibe words at the moment. Please try again."

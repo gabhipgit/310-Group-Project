@@ -40,7 +40,7 @@ source venv/bin/activate'
 ## What's hand-written vs. AI-generated: a one-sentence summary and a link to your P3/ai_use.md with more details. 
 The HTML Pages, and any code sections listed as AI-Written (usually created to debug certain sections throughout this folder) were AI-generated with careful AI promting, including inputting specs, checks, and asking for explainations; However, everything else, including comments describing AI generated code were hand-written. 
 
-Link to ai_use.md here: INPUT LINK ONCE EVERYTHIN IS COMPLETED 
+Link to ai_use.md here: C:\Users\Gah01\OneDrive\Documents\310-Group-Project\P3\ai_use.md
 
 ## Limitations and next steps: be honest; this is a sign you know your project, not a weakness. 
 Limitations:
@@ -49,6 +49,6 @@ Limitations:
 - The original pop-up asking users if they want to keep their vibe words shows before the listening history screen, so they won't be able to see if their last listened to songs match with the vibes given unless they click yes to the vibes first. 
 
 Next Steps:
-- A redesign of this app would be our next step in bettering this app. An elevated look can take this project from looking like a basic school assignment trying to meet the outlined requirements to an app/product aimed to be used by others. 
-- Finding a way to reduce wait time that comes from pulling the API info would also be an important next step. This way users do not feel like they're waiting years to get what should be easy-to-find results. 
+- Finding a way to reduce wait time that comes from pulling the API info would be our important next step. This way users do not feel like they're waiting years to get what should be easy-to-find results. 
+- A redesign of this app would also help better this app. An elevated look can take this project from looking like a basic school assignment trying to meet the outlined requirements to an app/product aimed to be used by others. 
 -  Testers struggled with being able to easily navigate the poems. A future next step would be dedicating a separate page to users' resulting poems so that they can have an easier time locating, navigating, and reading the poems. 

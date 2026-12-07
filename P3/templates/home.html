@@ -15,7 +15,8 @@ A message is displayed at the bottom to inform users that they need a Last.fm ac
       color-scheme: light;
       font-family: Arial, sans-serif;
       color: #252525;
-      background: #fff;
+      background: #f2f0ef;
+      --title-size: clamp(2.7rem, 9vw, 5rem);
     }
 
     * {
@@ -30,6 +31,7 @@ A message is displayed at the bottom to inform users that they need a Last.fm ac
     }
 
     main {
+      position: relative;
       width: min(100% - 32px, 760px);
       margin: 0 auto;
       padding: 48px 0 56px;
@@ -37,10 +39,59 @@ A message is displayed at the bottom to inform users that they need a Last.fm ac
       text-align: center;
     }
 
+    .music-notes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .music-note {
+      position: absolute;
+      width: var(--title-size);
+      height: var(--title-size);
+      color: #ed1029;
+    }
+
+    .music-note:nth-child(1) {
+      top: 2%;
+      left: 2%;
+    }
+
+    .music-note:nth-child(2) {
+      top: 2%;
+      right: 2%;
+    }
+
+    .music-note:nth-child(3) {
+      bottom: 2%;
+      left: 2%;
+    }
+
+    .music-note:nth-child(4) {
+      right: 2%;
+      bottom: 2%;
+    }
+
+    .pencil-icons {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(16px, 4vw, 32px);
+      margin: -24px auto 24px;
+      color: #ed1029;
+    }
+
+    .pencil-icon {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+
     h1 {
       margin: 24px 0 56px;
       color: #ed1029;
-      font-size: clamp(2.7rem, 9vw, 5rem);
+      font-size: var(--title-size);
       line-height: 0.95;
       letter-spacing: 0.04em;
     }
@@ -48,7 +99,7 @@ A message is displayed at the bottom to inform users that they need a Last.fm ac
     h1 span {
       display: block;
       margin: 8px 0;
-      font-size: 1.2rem;
+      font-size: 2.4rem;
       letter-spacing: 0;
     }
 
@@ -75,15 +126,15 @@ A message is displayed at the bottom to inform users that they need a Last.fm ac
       flex: 1;
       padding: 12px;
       border: 3px solid #ed1029;
-      border-radius: 2px;
+      border-radius: 6px;
       font: inherit;
     }
 
     button {
       padding: 0 18px;
-      border: 2px solid #ed1029;
-      border-radius: 2px;
-      background: #fff;
+      border: 3px solid #ed1029;
+      border-radius: 6px;
+      background: #f2f0ef;
       color: #ed1029;
       font: inherit;
       font-weight: 700;
@@ -93,12 +144,18 @@ A message is displayed at the bottom to inform users that they need a Last.fm ac
     button:hover,
     button:focus-visible {
       background: #ed1029;
-      color: #fff;
+      color: #f2f0ef;
     }
 
     .message {
       margin: 18px 0 0;
       color: #c00;
+      font-weight: 700;
+    }
+
+    .loading-message {
+      margin: 18px 0 0;
+      color: #ed1029;
       font-weight: 700;
     }
 
@@ -110,6 +167,8 @@ A message is displayed at the bottom to inform users that they need a Last.fm ac
     footer {
       padding: 20px 16px;
       border-top: 2px solid #ed1029;
+      background: #ed1029;
+      color: #f2f0ef;
       text-align: center;
     }
 
@@ -118,7 +177,7 @@ A message is displayed at the bottom to inform users that they need a Last.fm ac
     }
 
     footer a {
-      color: #ed1029;
+      color: #f2f0ef;
     }
 
     @media (max-width: 480px) {
@@ -142,8 +201,35 @@ A message is displayed at the bottom to inform users that they need a Last.fm ac
 </head>
 <body>
   <main>
+    <div class="music-notes" aria-hidden="true">
+      <svg class="music-note" viewBox="0 0 24 24" focusable="false">
+        <path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h6V3h-8z"/>
+      </svg>
+      <svg class="music-note" viewBox="0 0 24 24" focusable="false">
+        <path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h6V3h-8z"/>
+      </svg>
+      <svg class="music-note" viewBox="0 0 24 24" focusable="false">
+        <path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h6V3h-8z"/>
+      </svg>
+      <svg class="music-note" viewBox="0 0 24 24" focusable="false">
+        <path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h6V3h-8z"/>
+      </svg>
+    </div>
     <h1>TRACKS <span>and</span> POETRY</h1>
-
+    <div class="pencil-icons" aria-hidden="true">
+      <svg class="pencil-icon" viewBox="0 0 24 24" focusable="false">
+        <path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.42l-2.34-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/>
+      </svg>
+      <svg class="pencil-icon" viewBox="0 0 24 24" focusable="false">
+        <path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.42l-2.34-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/>
+      </svg>
+      <svg class="pencil-icon" viewBox="0 0 24 24" focusable="false">
+        <path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.42l-2.34-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/>
+      </svg>
+      <svg class="pencil-icon" viewBox="0 0 24 24" focusable="false">
+        <path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.42l-2.34-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/>
+      </svg>
+    </div>
     <form method="get" action="/data">
       <label for="username">Last.fm username:</label>
       <div class="form-row">
@@ -158,6 +244,9 @@ A message is displayed at the bottom to inform users that they need a Last.fm ac
         >
         <button type="submit">LOG IN</button>
       </div>
+      <p id="loading-message" class="loading-message" role="status" hidden>
+        Loading music history and getting the vibe
+      </p>
       {% if message %}
         <p class="message" role="alert">{{ message }}</p>
       {% endif %}
@@ -172,5 +261,25 @@ A message is displayed at the bottom to inform users that they need a Last.fm ac
       <a href="https://www.last.fm/join">Sign up for Last.fm</a>.
     </p>
   </footer>
+  <script>
+    const loginForm = document.querySelector('form[action="/data"]');
+    const usernameInput = document.getElementById("username");
+    const loadingMessage = document.getElementById("loading-message");
+    const invalidMessage = document.querySelector(".message");
+
+    if (loginForm && usernameInput && loadingMessage) {
+      loginForm.addEventListener("submit", () => {
+        if (usernameInput.value.trim()) {
+          loadingMessage.hidden = false;
+        }
+      });
+    }
+
+    if (usernameInput && invalidMessage) {
+      usernameInput.addEventListener("input", () => {
+        invalidMessage.hidden = true;
+      });
+    }
+  </script>
 </body>
 </html>
