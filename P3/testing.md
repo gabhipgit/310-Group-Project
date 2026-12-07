@@ -4,7 +4,7 @@
 **How they're in our audience:** A regular music listener who has recently been wanting to explore more poetry and feels that the overall "vibe" they enjoy in music overlaps closely with the kind of poetry they gravitate toward.
 **What we asked them to do:** Enter their Last.fm username on the home page, review the generated vibe words, decide whether the words matched their songs, and read through the matched poems.
 **What we saw:** They liked the initial set of vibe words right away and confirmed ("Yes") to fetch the 5 poems. However, after confirming, they couldn't immediately find the poems on the page—because the poem section is below both the track and vibe word columns, they didn't realize they needed to scroll down to see the results.
-**Change planned because of it:** Add a clear visual cue letting users know that their poems have been generated below.
+**Change made because of it:** Add a clear visual cue letting users know that their poems have been generated below.
 
 ### Tester 2: UW Senior in Human Centered Design & Engineering (HCDE)
 **How they're in our audience:** An active music listener who doesn't normally read poetry, but was curious to see what kind of poems could reflect or describe their personal taste in music.
@@ -21,9 +21,9 @@
 ---
 
 ## Run check
-**Who outside our team ran it from `README.md`:** 
-**Where they got stuck:**
-**What we fixed:**
+**Who outside our team ran it from `README.md`:** Because of LastFM's update on December 1, 2026 obtaining their API key is no longer free. Unfourtunately, this means we were unable to have someone outside the team run it from their own device, since we couldn't find an additional person with LastFM pro.  
+**Where they got stuck:** However, when having someone else try to run it on our device during the designated class time, we found that they got stuck figuring out how to even start to run it because of our lack of detail in the README.md steps
+**What we fixed:** To fix this, we updated the README to be more specific, and made sure the listed Steps clearly listed what to put into the terminal to get the app working on a browser.  
 
 ---
 
