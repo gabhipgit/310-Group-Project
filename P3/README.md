@@ -16,8 +16,6 @@ We also chose to have the last 10 recently listened-to songs, 10 vibe words, and
 
 Another design choice we made was to have the AI confirmation of vibe words to occur as a pop-up screen. This lives in the web page that contains the data (the users' listening history and vibes) It acts as soon as the user recieves their listening history and vibe words, this way if they don't like the generated vibe, they can ask for a new one before the poems are given. This particular choice remembers the user's choice. If they say yes, this choice will remember the user's accepted vibe words. Since the songs and vibes are generated before this pop-up, the main thing that could go wrong is that the user does not like the generated vibes, in which case they'd press no, and new vibe words would be generated. The user would not be able to get rid of the pop-up unless they select yes or no first. 
 
-FILL IN ONCE COMPLETED: WHY WE CHOSE TO SAVE POEMS AND CONNECTED VIBE WORDS IN JSON AND WHY USERS WON"T SEE THIS SAVED FILE. web page, chat, email, a screen, something physical), when it acts, what it remembers, and what happens when things go wrong (the API is down, it finds nothing, the user makes a mistake)
-
 POSSIBLE FILL IN ONCE COMPLETED: WHY WE MADE THE CHANGE AFTER USER TESTING
 
 ## Technical choices, and why: your two outside resources, your depth item, and what you save in JSON
@@ -26,7 +24,7 @@ For our two outside resources, we chose to use the music tracking API: Last.FM, 
 Our Depth Item is an AI step with a human check. 
 Adding AI into our project adds an additional appeal to the audience by allowing their listening data to be further looked at (analyzed) in order to recieve a unique descriptive word for their music taste. (Which will be used to find poems catered towards the user)
 
-FILL IN ONCE COMPLETED: WHY WE CHOSE TO SAVE POEMS AND CONNECTED VIBE WORDS IN JSON AND WHY USERS WON"T SEE THIS SAVED FILE. web page, chat, email, a screen, something physical), when it acts, what it remembers, and what happens when things go wrong (the API is down, it finds nothing, the user makes a mistake)
+We also decided to save a json file that connects previous vibe words with their resulting poetry title, author, and lines. This lives in the backend (specifically in gemini.py) and the user will not see this list- it's purpose is to give the user faster poem results by skipping searching the poetrydb API step if that specific vibe word has already been connected to a poem before. Since the user doesn't see it, they won't be too affected if the json stops saving vibes with their connected poem. It might just take them a little longer to get their poem results. 
 
 ## How to run it: numbered steps from a fresh clone (with requirements.txt and .env.example in the repo). Deployed? Add the URL.
 
@@ -44,6 +42,14 @@ The HTML Pages, and any code sections listed as AI-Written (usually created to d
 Link to ai_use.md here: INPUT LINK ONCE EVERYTHIN IS COMPLETED 
 
 ## Limitations and next steps: be honest; this is a sign you know your project, not a weakness. 
-FILL IN ONCE POEM IS CONNECTED AND JSON IS SAVED
-Limitations: 2–4 things it doesn't do well yet, and why. Think about: data (an API with gaps, rate limits, only one city), people (who it doesn't work for yet), and failures you know about but didn't fix. Example: "The trail API has no data outside Washington, so the app only works for local hikes."
-Next steps: the 2–3 changes you'd make next, most important first, and what each would fix. At least one should come from your testing with people. Example: "Testers didn't notice the save button, so we'd move it next to each result."
+Limitations:
+- The design of this website is still pretty bare. While it functions, it isn't very appealing for users to look at, and lacks a proffessional/polished look to it. 
+- This app still runs very slow, especially when pulling data from the APIs (Lastfm and Poetrydb), so users have to wait a long time to see their listening history, their vibe words, and their poems.
+- The original pop-up asking users if they want to keep their vibe words shows before the listening history screen, so they won't be able to see if their last listened to songs match with the vibes given unless they click yes to the vibes first. 
+
+Next Steps:
+- A redesign of this app would be our next step in bettering this app. An elevated look can take this project from looking like a basic school assignment trying to meet the outlined requirements to an app/product aimed to be used by others. 
+- Finding a way to reduce wait time that comes from pulling the API info would also be an important next step. This way users do not feel like they're waiting years to get what should be easy-to-find results. 
+-  Testers struggled with being able to easily navigate the poems. A future next step would be dedicating a separate page to users' resulting poems so that they can have an easier time locating, navigating, and reading the poems. 
+
+

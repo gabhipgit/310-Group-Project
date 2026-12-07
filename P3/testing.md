@@ -12,9 +12,9 @@
 **What we saw:** They didn't feel the first set of vibe words captured their taste, so they regenerated a new set that fit much better. Once the poems loaded, they felt a bit frustrated to scroll all the way down to reach the "Next Poem" button at the bottom and they have to scroll all the way back up to read the new poem from the beginning.
 **Change made because of it:** Place "Previous Poem" / "Next Poem" navigation buttons at both the top and bottom of the poem viewer.
 
-### Tester 3: [To be filled in by Gabby]
-* **How they're in our audience:**
-* **What we asked them to do:**
+### Tester 3: UW Student who's frequently an avid music listener and enjoys seeing his music stats analyzed. 
+* **How they're in our audience:** This tester fits well with our targeted audience because they enjoy tracking their listening stats, and has enough technical knowledge to navigate our app without getting too lost on how to operate this tech. Also he enjoys seeing how his listening stats can be used to personalize other experiences for him. 
+* **What we asked them to do:** Since LastFm's api now requires a pro account, we asked him to just test out the website from our personal computer: Stating from the step of running the flask app command. 
 * **What we saw:**
 * **Change made because of it:**
 
