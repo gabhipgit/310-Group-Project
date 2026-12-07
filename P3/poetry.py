@@ -1,12 +1,16 @@
 # AI-ASSISTED: Used AI to write fetch_poems_for_words() for querying the PoetryDB /lines/<word> endpoint,
 # and handling 404/non-200 HTTP errors cleanly.
+import json
+from pathlib import Path
+
 import requests
 
 POETRYDB_BASE = "https://poetrydb.org"
+SAVED_POEMS_FILE = Path(__file__).with_name("saved_poems.json")
 
 
 def fetch_poems_for_words(words, max_poems=5, timeout=8):
-    """Search PoetryDB for up to max_poems poems matching the given vibe words.
+    """Use saved poems first, then search PoetryDB for uncached vibe words.
 
     Returns a dict:
       {
@@ -22,6 +26,27 @@ def fetch_poems_for_words(words, max_poems=5, timeout=8):
             "error": "No vibe words available to search for poems.",
         }
 
+    try:
+        with open(SAVED_POEMS_FILE, encoding="utf-8") as f:
+            saved_records = json.load(f)
+    except FileNotFoundError:
+        saved_records = []
+
+    if not isinstance(saved_records, list):
+        raise ValueError("saved_poems.json must contain a list of saved poem records.")
+
+    cached_poems_by_word = {}
+    for record in saved_records:
+        if not isinstance(record, dict):
+            raise ValueError("Each saved poem record must be an object.")
+        saved_word = record.get("word")
+        saved_poems = record.get("poems")
+        if not isinstance(saved_word, str) or not isinstance(saved_poems, list):
+            raise ValueError("Each saved poem record must have a word and a poems list.")
+        normalized_word = saved_word.strip().casefold()
+        if normalized_word:
+            cached_poems_by_word.setdefault(normalized_word, saved_poems)
+
     poems = []
     matched_words = []
     seen_titles = set()
@@ -34,6 +59,37 @@ def fetch_poems_for_words(words, max_poems=5, timeout=8):
 
         word = str(raw_word).strip()
         if not word:
+            continue
+
+        cached_poems = cached_poems_by_word.get(word.casefold())
+        if cached_poems:
+            word_added = False
+            for item in cached_poems:
+                if not isinstance(item, dict):
+                    continue
+                title = str(item.get("title") or "Untitled")
+                author = str(item.get("author") or "Unknown")
+                lines = item.get("lines", [])
+                if not isinstance(lines, list) or not lines:
+                    continue
+
+                key = (title.casefold(), author.casefold())
+                if key in seen_titles:
+                    continue
+
+                seen_titles.add(key)
+                poems.append({
+                    "title": title,
+                    "author": author,
+                    "lines": lines,
+                    "matched_word": word,
+                })
+                word_added = True
+                if len(poems) >= max_poems:
+                    break
+
+            if word_added:
+                matched_words.append(word)
             continue
 
         url = f"{POETRYDB_BASE}/lines/{requests.utils.quote(word)}"
@@ -98,10 +154,18 @@ def fetch_poems_for_words(words, max_poems=5, timeout=8):
             matched_words.append(word)
 
     if poems:
+        error = None
+        if len(poems) < max_poems:
+            error = (
+                f"Only found {len(poems)} of {max_poems} poems. "
+                "Some vibe words may be too rare for PoetryDB."
+            )
+            if had_http_error:
+                error += f" A PoetryDB API error also occurred (status: {last_status})."
         return {
             "poems": poems,
             "matched_words": matched_words,
-            "error": None,
+            "error": error,
         }
 
     if had_http_error:
