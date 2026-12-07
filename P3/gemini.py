@@ -21,7 +21,8 @@ load_dotenv()
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 # Tried in order: your current model first, then fallbacks: AI Debug 
-MODELS = ["gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
+MODELS = ["gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"] 
+#MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite"]
 CACHE_FILE = Path(__file__).with_name("gemini_cache.json")  # separate from vibes.json
 
 def get_vibes(tracks):
@@ -44,7 +45,8 @@ def get_vibes(tracks):
 
     #AI Generated 
     # code to find gemini api that will work and not bug out 
-    for model in ["gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]: #loop that tries diff gemini api's in case one doesn't work
+    #for model in ["gemini-3.5-flash","gemini-3.5-flash-lite"]:
+    for model in ["gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]: #loop that tries diff gemini api's in case one doesn't work ALSO PUT THIS BSCK LTER
         for attempt in range(2): #two "attempt"s for each model
             try: # try to run the prompt per attempt
                 resp = client.models.generate_content(
@@ -54,6 +56,10 @@ def get_vibes(tracks):
                 return resp.text #if yes, return the prompt response 
             except errors.ServerError: #if tries don't work, and it's a server error
                 time.sleep(2)  # overloaded, wait briefly before a second attempt 
+            except errors.ClientError as e:
+                if e.code == 429:
+                    break
+                raise
     return None  # every model was overloaded
 
 
@@ -89,6 +95,49 @@ def add_to_vibes(vibe):
 
     save_vibes(saved_words) # save the updated vibes back to the file
     return not found_duplicate
+
+#AI-GENERATED 
+SAVED_POEMS_FILE = Path(__file__).with_name("saved_poems.json")
+
+
+def add_to_saved_poems(vibe_words, poems): #takes in the generated vibe words, and poems data
+    """Save each new vibe word with its matching poem details."""
+    try: #checks if save_poems already exists
+        with open(SAVED_POEMS_FILE, encoding="utf-8") as f:
+            saved_records = json.load(f) #load existing records
+    except FileNotFoundError:
+        saved_records = [] #if not, empty list
+
+    seen_words = {record["word"].casefold() for record in saved_records} #gets vibes and poems already seen
+    added_record = False
+
+    for raw_word in vibe_words: #checks if word has already been listed
+        word = str(raw_word).strip()
+        normalized_word = word.casefold()
+        if not word or normalized_word in seen_words:
+            continue #if word is not empty and hasn't been seen before, go on
+
+        matching_poems = [
+            {
+                "title": poem["title"],
+                "author": poem["author"],
+                "lines": poem["lines"],
+            }
+            for poem in poems
+            if str(poem.get("matched_word", "")).strip().casefold() == normalized_word
+        ]
+        if not matching_poems:
+            continue
+
+        saved_records.append({"word": word, "poems": matching_poems}) #change by adding the new vibes and poems
+        seen_words.add(normalized_word)
+        added_record = True
+
+    with open(SAVED_POEMS_FILE, "w", encoding="utf-8") as f:
+        json.dump(saved_records, f, indent=2) #saves the results by turning the python into json
+
+    return added_record
+
 
 import re
 
