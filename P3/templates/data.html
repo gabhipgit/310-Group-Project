@@ -13,11 +13,16 @@ and their vibe/vibe words on the right.  -->
        <meta charset="utf-8">
        <meta name="viewport" content="width=device-width, initial-scale=1">
        <title>Tracks and Vibe for {{ user }}</title>
+       <link rel="preconnect" href="https://fonts.googleapis.com">
+       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+       <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
        <style>
          :root {
-           font-family: Arial, sans-serif;
+           font-family: "Poppins", Arial, sans-serif;
            color: #252525;
            background: #f2f0ef;
+           --red: #ed1029;
+           --cream: #f2f0ef;
          }
      
          * {
@@ -27,56 +32,64 @@ and their vibe/vibe words on the right.  -->
          body {
            margin: 0;
            min-height: 100vh;
-           background: #ed1029;
+           background: var(--cream);
          }
      
          header {
-           padding: 28px 20px;
-           border-bottom: 2px solid #ed1029;
-           background: #f2f0ef;
-           text-align: center;
+           display: flex;
+           align-items: center;
+           justify-content: space-between;
+           min-height: 66px;
+           padding: 12px max(24px, calc((100% - 1120px) / 2));
+           border-bottom: 1px solid #dedbd9;
+           background: #fff;
          }
      
          h1 {
-           margin: 0;
-           color: #ed1029;
-           font-size: clamp(1.8rem, 5vw, 3rem);
+           margin: 0 0 28px;
+           color: var(--red);
+           font-family: "Montserrat", Arial, sans-serif;
+           font-size: clamp(2.1rem, 4vw, 2.8rem);
+           font-weight: 800;
          }
      
          header a {
            display: inline-block;
-           margin-top: 12px;
-           color: #ed1029;
+           padding: 9px 13px;
+           border: 1px solid var(--red);
+           border-radius: 6px;
+           color: var(--red);
+           font-size: 0.82rem;
+           text-decoration: none;
          }
      
          main {
            display: grid;
-           grid-template-columns: repeat(2, minmax(0, 1fr));
+           grid-template-columns: minmax(260px, 0.8fr) minmax(420px, 1.2fr);
            gap: 28px;
            width: min(100% - 32px, 1120px);
-           margin: 36px auto;
+           margin: 32px auto 48px;
+         }
+
+         .page-heading {
+           grid-column: 1 / -1;
+           margin: 0;
          }
      
          section {
            padding: 24px;
-           border: 2px solid #ed1029;
-           border-radius: 6px;
-           background: #f2f0ef;
+           border: 1px solid #ede9e7;
+           border-radius: 10px;
+           background: #fff;
+           box-shadow: 0 5px 14px rgba(37, 37, 37, 0.06);
          }
 
          .icon-section {
            position: relative;
-           padding-bottom: 68px;
          }
 
          .section-icon {
-           position: absolute;
-           right: 18px;
-           bottom: 16px;
-           width: 32px;
-           height: 32px;
-           color: #ed1029;
-           pointer-events: none;
+           display: none;
          }
      
          .poems-section {
@@ -86,17 +99,36 @@ and their vibe/vibe words on the right.  -->
      
          h2 {
            margin: 0 0 20px;
-           color: #ed1029;
-           font-size: 1.5rem;
+           color: var(--red);
+           font-family: "Montserrat", Arial, sans-serif;
+           font-size: 1.15rem;
          }
      
          .track-list {
            margin: 0;
-           padding-left: 28px;
+           padding: 0;
+            counter-reset: track;
+           list-style: none;
          }
      
          .track-list li {
-           padding: 0 0 14px 4px;
+           display: grid;
+           grid-template-columns: 30px minmax(0, 1fr);
+           gap: 10px;
+           padding: 0 0 16px;
+           counter-increment: track;
+         }
+
+         .track-list li::before {
+           content: counter(track);
+           padding-top: 1px;
+           color: var(--red);
+           font-size: 0.82rem;
+           font-weight: 800;
+         }
+
+         .track-details {
+           min-width: 0;
          }
      
          .track-title,
@@ -105,33 +137,41 @@ and their vibe/vibe words on the right.  -->
          }
      
          .track-title {
+           max-width: 100%;
+           overflow-wrap: anywhere;
+           line-height: 1.25;
            font-weight: 700;
          }
      
          .track-artist {
            margin-top: 3px;
            color: #555;
+           line-height: 1.35;
+           overflow-wrap: anywhere;
          }
      
          .vibe-words {
            display: flex;
            flex-wrap: wrap;
-           gap: 10px;
+           gap: 8px;
            margin-bottom: 20px;
          }
      
          .vibe-word {
-           padding: 8px 14px;
-           border: 2px solid #ed1029;
-           border-radius: 6px;
-           background: #ed1029;
-           color: #f2f0ef;
-           font-weight: 700;
+           padding: 7px 12px;
+           border: 1px solid #ffccd3;
+           border-radius: 999px;
+           background: #fff2f4;
+           color: #ed1029;
+           font-size: 0.78rem;
+           font-weight: 600;
          }
      
          .vibe-description {
            line-height: 1.6;
            margin-bottom: 18px;
+           color: #555;
+           font-size: 0.88rem;
          }
      
          .action-row {
@@ -143,18 +183,18 @@ and their vibe/vibe words on the right.  -->
      
          button {
            padding: 10px 16px;
-           border: 2px solid #ed1029;
+           border: 2px solid var(--red);
            border-radius: 6px;
-           background: #f2f0ef;
-           color: #ed1029;
+           background: #fff;
+           color: var(--red);
            font-weight: 700;
            cursor: pointer;
          }
      
          button:hover,
          button:focus-visible {
-           background: #ed1029;
-           color: #f2f0ef;
+           background: var(--red);
+           color: #fff;
          }
      
          button:disabled {
@@ -164,20 +204,23 @@ and their vibe/vibe words on the right.  -->
      
          .poem-ready-banner {
            padding: 12px 16px;
-           border: 2px solid #ed1029;
-           border-radius: 6px;
+           border: 0;
            background: #fff5f6;
-           color: #ed1029;
-           font-weight: 700;
-           margin-bottom: 16px;
+           color: #555;
+           font-size: 0.82rem;
+           margin: -8px 0 16px;
          }
      
          .poem-card {
-           padding: 20px;
-           border: 1px solid #ddd;
-           border-radius: 6px;
-           background: #fafafa;
+           padding: 0;
+           border: 0;
+           background: #fff;
            scroll-margin-top: 20px;
+         }
+
+         #poem-title {
+           font-family: "Playfair Display", Georgia, serif;
+           font-size: 1.65rem;
          }
      
          .poem-meta {
@@ -200,6 +243,7 @@ and their vibe/vibe words on the right.  -->
          }
      
          .poem-nav-top {
+           display: flex;
            padding-bottom: 14px;
            margin-bottom: 16px;
            border-bottom: 1px solid #e2e2e2;
@@ -228,16 +272,28 @@ and their vibe/vibe words on the right.  -->
            main {
              grid-template-columns: 1fr;
            }
-     
+
+           .page-heading,
            .poems-section {
              grid-column: auto;
+           }
+
+           header {
+             padding-left: 16px;
+             padding-right: 16px;
+           }
+
+           header .brand {
+             font-size: 0.85rem;
            }
          }
        </style>
      </head>
      <body>
        <header>
-         <h1>Tracks &amp; Vibe for {{ user }}</h1>
+         <span class="brand" style="color:#ed1029;font-family:'Montserrat',Arial,sans-serif;font-weight:800;">
+           ♪ TRACKS <em style="color:#ed1029;font-family:Georgia,serif;">and</em> POETRY
+         </span>
          <a href="/">Search another username</a>
        </header>
      
@@ -263,34 +319,34 @@ and their vibe/vibe words on the right.  -->
          </main>
        {% else %}
          <main>
+           <h1 class="page-heading">Tracks &amp; Vibe for {{ user }}</h1>
            <section class="icon-section" aria-labelledby="tracks-heading">
              <h2 id="tracks-heading">Last 10 Tracks</h2>
              {% if recent_tracks %}
                <ol class="track-list">
                  {% for track in recent_tracks[:10] %}
                    <li>
-                     {% if track is mapping %}
-                       {% set artist = track.get("artist", {}) %}
-                       <span class="track-title">{{ track.get("name", "Unknown track") }}</span>
-                       <span class="track-artist">
-                         {% if artist is mapping %}
-                           {{ artist.get("#text", artist.get("name", "Unknown artist")) }}
-                         {% else %}
-                           {{ artist or "Unknown artist" }}
-                         {% endif %}
-                       </span>
-                     {% else %}
-                       <span class="track-title">{{ track }}</span>
-                     {% endif %}
+                     <div class="track-details">
+                       {% if track is mapping %}
+                         {% set artist = track.get("artist", {}) %}
+                         <span class="track-title">{{ track.get("name", "Unknown track") }}</span>
+                         <span class="track-artist">
+                           {% if artist is mapping %}
+                             {{ artist.get("#text", artist.get("name", "Unknown artist")) }}
+                           {% else %}
+                             {{ artist or "Unknown artist" }}
+                           {% endif %}
+                         </span>
+                       {% else %}
+                         <span class="track-title">{{ track }}</span>
+                       {% endif %}
+                     </div>
                    </li>
                  {% endfor %}
                </ol>
              {% else %}
                <p class="empty-message">No recent tracks were found.</p>
              {% endif %}
-             <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-               <path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h6V3h-8z"/>
-             </svg>
            </section>
      
            <section class="icon-section" aria-labelledby="vibe-heading">
@@ -321,9 +377,6 @@ and their vibe/vibe words on the right.  -->
                  </button>
                </div>
              </form>
-             <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-               <path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.42l-2.34-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/>
-             </svg>
            </section>
      
            <section id="poem-section" class="poems-section" aria-labelledby="poems-heading">

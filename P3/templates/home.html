@@ -10,13 +10,18 @@ A message is displayed at the bottom to inform users that they need a Last.fm ac
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tracks and Poetry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
-      font-family: Arial, sans-serif;
+      font-family: "Poppins", Arial, sans-serif;
       color: #252525;
       background: #f2f0ef;
-      --title-size: clamp(2.7rem, 9vw, 5rem);
+      --title-size: clamp(4.2rem, 8vw, 7rem);
+      --red: #ed1029;
+      --cream: #f2f0ef;
     }
 
     * {
@@ -32,9 +37,9 @@ A message is displayed at the bottom to inform users that they need a Last.fm ac
 
     main {
       position: relative;
-      width: min(100% - 32px, 760px);
+      width: min(100% - 32px, 900px);
       margin: 0 auto;
-      padding: 48px 0 56px;
+      padding: 132px 0 72px;
       flex: 1;
       text-align: center;
     }
@@ -47,104 +52,125 @@ A message is displayed at the bottom to inform users that they need a Last.fm ac
 
     .music-note {
       position: absolute;
-      width: var(--title-size);
-      height: var(--title-size);
-      color: #ed1029;
+      width: clamp(2.2rem, 4vw, 3.4rem);
+      height: clamp(2.2rem, 4vw, 3.4rem);
+      color: #f6b9c2;
     }
 
     .music-note:nth-child(1) {
-      top: 2%;
-      left: 2%;
+      top: 180px;
+      left: 18%;
     }
 
     .music-note:nth-child(2) {
-      top: 2%;
-      right: 2%;
+      top: 180px;
+      right: 18%;
     }
 
-    .music-note:nth-child(3) {
-      bottom: 2%;
-      left: 2%;
-    }
-
-    .music-note:nth-child(4) {
-      right: 2%;
-      bottom: 2%;
-    }
-
-    .pencil-icons {
+    .tagline-rule {
       position: relative;
       z-index: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(16px, 4vw, 32px);
-      margin: -24px auto 24px;
-      color: #ed1029;
+      gap: 18px;
+      width: min(100%, 240px);
+      margin: 0 auto 34px;
     }
 
-    .pencil-icon {
-      width: 1.75rem;
-      height: 1.75rem;
+    .tagline-rule::before,
+    .tagline-rule::after {
+      content: "";
+      width: 90px;
+      height: 1px;
+      background: #d8d4d2;
+    }
+
+    .tagline-rule svg {
+      width: 20px;
+      height: 20px;
+      color: var(--red);
     }
 
     h1 {
-      margin: 24px 0 56px;
-      color: #ed1029;
+      margin: 0 0 16px;
+      color: var(--red);
+      font-family: "Montserrat", Arial, sans-serif;
       font-size: var(--title-size);
-      line-height: 0.95;
-      letter-spacing: 0.04em;
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: 0;
     }
 
     h1 span {
       display: block;
-      margin: 8px 0;
-      font-size: 2.4rem;
+      margin: 18px 0 24px;
+      color: var(--red);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.52em;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1;
       letter-spacing: 0;
+    }
+
+    .tagline {
+      margin: 0 0 42px;
+      color: #5d5d5d;
+      font-size: clamp(1.1rem, 2.2vw, 1.35rem);
     }
 
     form {
       margin: 0 auto;
       text-align: left;
-      max-width: 560px;
+      max-width: 620px;
     }
 
     label {
       display: block;
-      margin-bottom: 8px;
-      color: #ed1029;
-      font-weight: 700;
+      margin-bottom: 10px;
+      color: #252525;
+      font-size: 0.95rem;
+      font-weight: 600;
     }
 
     .form-row {
-      display: flex;
-      gap: 12px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 124px;
+      gap: 20px;
     }
 
     input {
       min-width: 0;
-      flex: 1;
-      padding: 12px;
-      border: 3px solid #ed1029;
-      border-radius: 6px;
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--red);
+      border-radius: 7px;
+      background: var(--cream);
+      color: #252525;
       font: inherit;
     }
 
+    input::placeholder {
+      color: #777;
+    }
+
     button {
-      padding: 0 18px;
-      border: 3px solid #ed1029;
-      border-radius: 6px;
-      background: #f2f0ef;
-      color: #ed1029;
+      border: 2px solid var(--red);
+      border-radius: 7px;
+      background: var(--red);
+      color: var(--cream);
       font: inherit;
+      font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
     }
 
     button:hover,
     button:focus-visible {
-      background: #ed1029;
-      color: #f2f0ef;
+      background: #c90d22;
+      border-color: #c90d22;
+      color: var(--cream);
     }
 
     .message {
@@ -165,11 +191,12 @@ A message is displayed at the bottom to inform users that they need a Last.fm ac
     }
 
     footer {
-      padding: 20px 16px;
-      border-top: 2px solid #ed1029;
-      background: #ed1029;
-      color: #f2f0ef;
+      padding: 22px 16px;
+      border-top: 1px solid #dedbd9;
+      background: var(--cream);
+      color: #777;
       text-align: center;
+      font-size: 0.9rem;
     }
 
     footer p {
@@ -177,20 +204,44 @@ A message is displayed at the bottom to inform users that they need a Last.fm ac
     }
 
     footer a {
-      color: #f2f0ef;
+      color: var(--red);
+      text-decoration: underline;
     }
 
     @media (max-width: 480px) {
       main {
-        padding-top: 32px;
+        width: min(100% - 24px, 900px);
+        padding-top: 72px;
       }
 
       h1 {
-        margin-bottom: 44px;
+        font-size: clamp(3.2rem, 17vw, 4.5rem);
+        margin-bottom: 12px;
+      }
+
+      h1 span {
+        margin: 12px 0 18px;
+      }
+
+      .music-note {
+        top: 80px;
+      }
+
+      .music-note:nth-child(1) {
+        left: 2%;
+      }
+
+      .music-note:nth-child(2) {
+        right: 2%;
+      }
+
+      .tagline {
+        margin-bottom: 32px;
       }
 
       .form-row {
-        flex-direction: column;
+        grid-template-columns: 1fr;
+        gap: 12px;
       }
 
       button {
@@ -208,28 +259,14 @@ A message is displayed at the bottom to inform users that they need a Last.fm ac
       <svg class="music-note" viewBox="0 0 24 24" focusable="false">
         <path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h6V3h-8z"/>
       </svg>
-      <svg class="music-note" viewBox="0 0 24 24" focusable="false">
-        <path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h6V3h-8z"/>
-      </svg>
-      <svg class="music-note" viewBox="0 0 24 24" focusable="false">
-        <path fill="currentColor" d="M12 3v10.55A4 4 0 1 0 14 17V7h6V3h-8z"/>
-      </svg>
     </div>
     <h1>TRACKS <span>and</span> POETRY</h1>
-    <div class="pencil-icons" aria-hidden="true">
-      <svg class="pencil-icon" viewBox="0 0 24 24" focusable="false">
-        <path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.42l-2.34-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/>
-      </svg>
-      <svg class="pencil-icon" viewBox="0 0 24 24" focusable="false">
-        <path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.42l-2.34-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/>
-      </svg>
-      <svg class="pencil-icon" viewBox="0 0 24 24" focusable="false">
-        <path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.42l-2.34-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/>
-      </svg>
-      <svg class="pencil-icon" viewBox="0 0 24 24" focusable="false">
+    <div class="tagline-rule" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false">
         <path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.42l-2.34-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/>
       </svg>
     </div>
+    <p class="tagline">Turn your listening history into poetry.</p>
     <form method="get" action="/data">
       <label for="username">Last.fm username:</label>
       <div class="form-row">
